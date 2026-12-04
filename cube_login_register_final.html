@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>CUBE | Recharge & Bonus Platform</title>
+  <style>
+    :root {
+      --bg: #080d1b;
+      --panel: rgba(18, 27, 49, .88);
+      --panel-2: #121d35;
+      --text: #f5f7ff;
+      --muted: #9aa8c4;
+      --cyan: #45d7ff;
+      --blue: #6487ff;
+      --line: rgba(164, 188, 255, .16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(69,215,255,.17), transparent 28rem),
+        radial-gradient(circle at 85% 80%, rgba(100,135,255,.20), transparent 30rem),
+        var(--bg);
+      display: grid; place-items: center; padding: 28px 16px;
+    }
+    .shell { width: min(100%, 1040px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; }
+    .intro { padding: 24px 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .16em; font-size: 18px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #06111f; background: linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow: 0 8px 30px rgba(69,215,255,.22); font-size: 23px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 800; margin: 54px 0 16px; }
+    h1 { font-size: clamp(42px, 6vw, 68px); line-height: .98; letter-spacing: -.055em; margin: 0; max-width: 560px; }
+    h1 span { background: linear-gradient(90deg,var(--cyan),#a8b7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 460px; color: var(--muted); font-size: 16px; line-height: 1.75; margin: 22px 0 30px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { border: 1px solid var(--line); background: rgba(255,255,255,.035); padding: 9px 13px; border-radius: 999px; color: #c8d5f2; font-size: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: 0 28px 90px rgba(0,0,0,.38); backdrop-filter: blur(18px); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+    .card h2 { margin: 0 0 8px; font-size: 27px; letter-spacing: -.04em; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .status { color: #8af0cb; border: 1px solid rgba(138,240,203,.2); background: rgba(138,240,203,.08); border-radius: 999px; padding: 7px 10px; font-size: 10px; white-space: nowrap; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; background: #0b1327; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 23px; }
+    .tab { border: 0; border-radius: 9px; padding: 12px; background: transparent; color: var(--muted); font-weight: 750; cursor: pointer; }
+    .tab.active { color: #07111f; background: linear-gradient(100deg,var(--cyan),#9db0ff); }
+    label { display: block; color: #dce5fb; font-size: 12px; font-weight: 700; margin: 16px 0 8px; }
+    input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #0b1429; color: white; padding: 14px 15px; outline: none; font: inherit; }
+    input:focus { border-color: rgba(69,215,255,.75); box-shadow: 0 0 0 3px rgba(69,215,255,.10); }
+    input::placeholder { color: #667593; }
+    .primary { width: 100%; margin-top: 22px; border: 0; border-radius: 12px; padding: 15px; color: #06111f; font-weight: 900; font-size: 14px; cursor: pointer; background: linear-gradient(100deg,var(--cyan),#9db0ff); box-shadow: 0 12px 28px rgba(69,215,255,.16); }
+    .primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .note { color: #71809f; text-align: center; font-size: 11px; line-height: 1.6; margin: 18px 0 0; }
+    .message { display: none; color: #9cf0d2; background: rgba(80,220,170,.08); border: 1px solid rgba(80,220,170,.2); padding: 11px; border-radius: 10px; margin-top: 14px; font-size: 12px; }
+    .footer { grid-column: 1/-1; text-align: center; color: #64718e; font-size: 11px; padding-top: 4px; }
+    @media (max-width: 760px) {
+      .shell { grid-template-columns: 1fr; max-width: 480px; gap: 12px; }
+      .intro { padding: 8px 4px; }
+      .eyebrow { margin-top: 30px; }
+      h1 { font-size: 48px; }
+      .lead { margin: 16px 0 20px; font-size: 14px; }
+      .card { padding: 23px; }
+      .footer { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <div class="brand"><span class="brand-mark">◆</span><span>CUBE</span></div>
+      <p class="eyebrow">Recharge · Rewards · Wallet</p>
+      <h1>Your money.<br><span>Your control.</span></h1>
+      <p class="lead">Sign in to your account or create a new account. Recharge and bonus features in one place.</p>
+      <div class="chips">
+        <span class="chip">◈ Secure account access</span>
+        <span class="chip">↗ Recharge & rewards</span>
+        <span class="chip">◎ Transaction history</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Login and registration">
+      <div class="card-head">
+        <div><h2 id="formTitle">Welcome back</h2><p class="sub" id="formSubtitle">अपने CUBE अकाउंट में लॉगिन करें</p></div>
+        <span class="status">● ACCOUNT</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true" onclick="showForm('login')">Login</button>
+        <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false" onclick="showForm('register')">Register</button>
+      </div>
+      <form id="accountForm" onsubmit="demoSubmit(event)">
+        <div id="nameField" hidden>
+          <label for="fullName">पूरा नाम</label>
+          <input id="fullName" name="fullName" autocomplete="name" placeholder="अपना नाम लिखें">
+        </div>
+        <label for="phone">मोबाइल नंबर</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर" pattern="[0-9]{10}" required>
+        <label for="password">पासवर्ड</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="अपना पासवर्ड लिखें" minlength="8" required>
+        <button class="primary" id="submitButton" type="submit">Login to CUBE <span aria-hidden="true">→</span></button>
+        <div class="message" id="message" role="status">यह अभी केवल Frontend Demo है। असली Login/Registration के लिए सुरक्षित Backend और Database जोड़ना बाकी है।</div>
+      </form>
+      <p class="note">आगे बढ़कर आप CUBE की Terms और Privacy Policy से सहमत होते हैं।<br>अपना पासवर्ड किसी के साथ साझा न करें।</p>
+    </section>
+    <div class="footer">© 2026 CUBE. All rights reserved.</div>
+  </main>
+  <script>
+    function showForm(mode) {
+      const isRegister = mode === 'register';
+      document.getElementById('nameField').hidden = !isRegister;
+      document.getElementById('fullName').required = isRegister;
+      document.getElementById('password').autocomplete = isRegister ? 'new-password' : 'current-password';
+      document.getElementById('formTitle').textContent = isRegister ? 'Create account' : 'Welcome back';
+      document.getElementById('formSubtitle').textContent = isRegister ? 'CUBE पर अपना नया अकाउंट बनाएँ' : 'अपने CUBE अकाउंट में लॉगिन करें';
+      document.getElementById('submitButton').innerHTML = isRegister ? 'Create CUBE Account →' : 'Login to CUBE →';
+      document.getElementById('loginTab').classList.toggle('active', !isRegister);
+      document.getElementById('registerTab').classList.toggle('active', isRegister);
+      document.getElementById('loginTab').setAttribute('aria-selected', String(!isRegister));
+      document.getElementById('registerTab').setAttribute('aria-selected', String(isRegister));
+      document.getElementById('message').style.display = 'none';
+    }
+    function demoSubmit(event) {
+      event.preventDefault();
+      document.getElementById('message').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
