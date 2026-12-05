@@ -1,127 +1,126 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <title>CUBE | Recharge & Bonus Platform</title>
-  <style>
-    :root {
-      --bg: #080d1b;
-      --panel: rgba(18, 27, 49, .88);
-      --panel-2: #121d35;
-      --text: #f5f7ff;
-      --muted: #9aa8c4;
-      --cyan: #45d7ff;
-      --blue: #6487ff;
-      --line: rgba(164, 188, 255, .16);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(69,215,255,.17), transparent 28rem),
-        radial-gradient(circle at 85% 80%, rgba(100,135,255,.20), transparent 30rem),
-        var(--bg);
-      display: grid; place-items: center; padding: 28px 16px;
-    }
-    .shell { width: min(100%, 1040px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; }
-    .intro { padding: 24px 12px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .16em; font-size: 18px; }
-    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #06111f; background: linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow: 0 8px 30px rgba(69,215,255,.22); font-size: 23px; }
-    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 800; margin: 54px 0 16px; }
-    h1 { font-size: clamp(42px, 6vw, 68px); line-height: .98; letter-spacing: -.055em; margin: 0; max-width: 560px; }
-    h1 span { background: linear-gradient(90deg,var(--cyan),#a8b7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { max-width: 460px; color: var(--muted); font-size: 16px; line-height: 1.75; margin: 22px 0 30px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip { border: 1px solid var(--line); background: rgba(255,255,255,.035); padding: 9px 13px; border-radius: 999px; color: #c8d5f2; font-size: 12px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: 0 28px 90px rgba(0,0,0,.38); backdrop-filter: blur(18px); }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
-    .card h2 { margin: 0 0 8px; font-size: 27px; letter-spacing: -.04em; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0; }
-    .status { color: #8af0cb; border: 1px solid rgba(138,240,203,.2); background: rgba(138,240,203,.08); border-radius: 999px; padding: 7px 10px; font-size: 10px; white-space: nowrap; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; background: #0b1327; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 23px; }
-    .tab { border: 0; border-radius: 9px; padding: 12px; background: transparent; color: var(--muted); font-weight: 750; cursor: pointer; }
-    .tab.active { color: #07111f; background: linear-gradient(100deg,var(--cyan),#9db0ff); }
-    label { display: block; color: #dce5fb; font-size: 12px; font-weight: 700; margin: 16px 0 8px; }
-    input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #0b1429; color: white; padding: 14px 15px; outline: none; font: inherit; }
-    input:focus { border-color: rgba(69,215,255,.75); box-shadow: 0 0 0 3px rgba(69,215,255,.10); }
-    input::placeholder { color: #667593; }
-    .primary { width: 100%; margin-top: 22px; border: 0; border-radius: 12px; padding: 15px; color: #06111f; font-weight: 900; font-size: 14px; cursor: pointer; background: linear-gradient(100deg,var(--cyan),#9db0ff); box-shadow: 0 12px 28px rgba(69,215,255,.16); }
-    .primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    .note { color: #71809f; text-align: center; font-size: 11px; line-height: 1.6; margin: 18px 0 0; }
-    .message { display: none; color: #9cf0d2; background: rgba(80,220,170,.08); border: 1px solid rgba(80,220,170,.2); padding: 11px; border-radius: 10px; margin-top: 14px; font-size: 12px; }
-    .footer { grid-column: 1/-1; text-align: center; color: #64718e; font-size: 11px; padding-top: 4px; }
-    @media (max-width: 760px) {
-      .shell { grid-template-columns: 1fr; max-width: 480px; gap: 12px; }
-      .intro { padding: 8px 4px; }
-      .eyebrow { margin-top: 30px; }
-      h1 { font-size: 48px; }
-      .lead { margin: 16px 0 20px; font-size: 14px; }
-      .card { padding: 23px; }
-      .footer { grid-column: auto; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUBE — Demo Wallet</title>
+<style>
+:root{--bg:#f4f6fb;--ink:#172033;--muted:#788198;--blue:#315efb;--navy:#172b62;--line:#e8ebf3;--green:#18a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#14275b,#315efb);color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800;letter-spacing:1px}.avatar{width:38px;height:38px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;font-weight:bold}
+.welcome{margin-top:24px;font-size:14px;color:#dce5ff}.welcome strong{display:block;font-size:22px;color:white;margin-top:5px}
+.balance{margin-top:20px;background:#ffffff18;border:1px solid #ffffff30;padding:17px;border-radius:17px}.balance small{color:#dce5ff}.amount{font-size:32px;font-weight:800;margin:8px 0}.balance-foot{display:flex;justify-content:space-between;color:#dce5ff;font-size:12px}
+.wrap{max-width:720px;margin:auto;padding:0 15px 95px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.action{background:white;border:1px solid var(--line);border-radius:15px;padding:14px 5px;text-align:center;cursor:pointer;color:var(--ink);font-size:12px}.action span{display:block;font-size:22px;margin-bottom:7px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:19px;margin-top:8px}.stat small{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.transaction{padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.txicon{width:38px;height:38px;background:#eef2ff;border-radius:12px;display:grid;place-items:center;margin-right:10px}.txleft{display:flex;align-items:center}.positive{color:var(--green);font-weight:bold}.negative{color:#e05b5b;font-weight:bold}
+button,.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn-light{background:#eef2ff;color:var(--blue)}.btn-danger{background:#fff0f0;color:#d34d4d}.full{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:4}nav button{background:transparent;color:var(--muted);padding:6px 12px;font-size:11px}nav button.active{color:var(--blue)}nav span{display:block;font-size:19px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}.field{margin:13px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:white}
+.notice{background:#fff8e7;color:#8a6416;border:1px solid #f4e3b6;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin:14px 0}
+.pill{font-size:11px;background:#eef2ff;color:var(--blue);padding:5px 8px;border-radius:20px}.task{display:flex;justify-content:space-between;align-items:center;gap:10px}.task h4{margin:0 0 5px}.task p{margin:0;color:var(--muted);font-size:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:#10182b88;z-index:10;align-items:flex-end;justify-content:center}.modal-bg.show{display:flex}.modal{background:white;border-radius:22px 22px 0 0;padding:22px;width:100%;max-width:520px}.modal h3{margin-top:0}.close{float:right;background:#f0f2f7;color:#333;padding:7px 11px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+@media(min-width:600px){.wrap{padding-top:8px}.modal-bg{align-items:center}.modal{border-radius:20px}}
+</style>
 </head>
 <body>
-  <main class="shell">
-    <section class="intro">
-      <div class="brand"><span class="brand-mark">◆</span><span>CUBE</span></div>
-      <p class="eyebrow">Recharge · Rewards · Wallet</p>
-      <h1>Your money.<br><span>Your control.</span></h1>
-      <p class="lead">Sign in to your account or create a new account. Recharge and bonus features in one place.</p>
-      <div class="chips">
-        <span class="chip">◈ Secure account access</span>
-        <span class="chip">↗ Recharge & rewards</span>
-        <span class="chip">◎ Transaction history</span>
-      </div>
-    </section>
-
-    <section class="card" aria-label="Login and registration">
-      <div class="card-head">
-        <div><h2 id="formTitle">Welcome back</h2><p class="sub" id="formSubtitle">अपने CUBE अकाउंट में लॉगिन करें</p></div>
-        <span class="status">● ACCOUNT</span>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Account options">
-        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true" onclick="showForm('login')">Login</button>
-        <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false" onclick="showForm('register')">Register</button>
-      </div>
-      <form id="accountForm" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
-        <div id="nameField" hidden>
-          <label for="fullName">पूरा नाम</label>
-          <input id="fullName" name="fullName" autocomplete="name" placeholder="अपना नाम लिखें">
-        </div>
-        <label for="phone">मोबाइल नंबर</label>
-        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर" pattern="[0-9]{10}" required>
-        <label for="password">पासवर्ड</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="अपना पासवर्ड लिखें" minlength="8" required>
-        <button class="primary" id="submitButton" type="submit">Login to CUBE <span aria-hidden="true">→</span></button>
-        <div class="message" id="message" role="status">यह अभी केवल Frontend Demo है। असली Login/Registration के लिए सुरक्षित Backend और Database जोड़ना बाकी है।</div>
-      </form>
-      <p class="note">आगे बढ़कर आप CUBE की Terms और Privacy Policy से सहमत होते हैं।<br>अपना पासवर्ड किसी के साथ साझा न करें।</p>
-    </section>
-    <div class="footer">© 2026 CUBE. All rights reserved.</div>
-  </main>
-  <script>
-    function showForm(mode) {
-      const isRegister = mode === 'register';
-      document.getElementById('nameField').hidden = !isRegister;
-      document.getElementById('fullName').required = isRegister;
-      document.getElementById('password').autocomplete = isRegister ? 'new-password' : 'current-password';
-      document.getElementById('formTitle').textContent = isRegister ? 'Create account' : 'Welcome back';
-      document.getElementById('formSubtitle').textContent = isRegister ? 'CUBE पर अपना नया अकाउंट बनाएँ' : 'अपने CUBE अकाउंट में लॉगिन करें';
-      document.getElementById('submitButton').innerHTML = isRegister ? 'Create CUBE Account →' : 'Login to CUBE →';
-      document.getElementById('loginTab').classList.toggle('active', !isRegister);
-      document.getElementById('registerTab').classList.toggle('active', isRegister);
-      document.getElementById('loginTab').setAttribute('aria-selected', String(!isRegister));
-      document.getElementById('registerTab').setAttribute('aria-selected', String(isRegister));
-      document.getElementById('message').style.display = 'none';
-    }
-    function demoSubmit(event) {
-      event.preventDefault();window.location.href equal to 'dashboard.html'; }
-      document.getElementById('message').style.display = 'block';
-    }
-  </script>
+<header>
+ <div class="top"><div class="brand">▣ CUBE</div><div class="avatar">U</div></div>
+ <div class="welcome">Welcome back,<strong id="userName">Cube Member</strong></div>
+ <div class="balance"><small>Available Demo Balance</small><div class="amount" id="balance">₹ 5,000.00</div><div class="balance-foot"><span>Demo account</span><span>● Active</span></div></div>
+</header>
+<div class="wrap">
+ <main id="home" class="page active">
+  <div class="actions">
+   <div class="action" onclick="openMoney('deposit')"><span>＋</span>Deposit</div>
+   <div class="action" onclick="openMoney('withdraw')"><span>↗</span>Withdraw</div>
+   <div class="action" onclick="showPage('tasks')"><span>▣</span>Tasks</div>
+   <div class="action" onclick="showPage('team')"><span>♧</span>Team</div>
+  </div>
+  <div class="section-head"><h3>Overview</h3><span class="muted">Demo account</span></div>
+  <div class="grid">
+   <div class="stat"><small>Total Deposits</small><b id="deposits">₹ 5,000</b></div>
+   <div class="stat"><small>Total Withdrawals</small><b id="withdrawals">₹ 0</b></div>
+   <div class="stat"><small>Demo Rewards</small><b id="rewards">₹ 0</b></div>
+   <div class="stat"><small>Completed Tasks</small><b id="completed">0</b></div>
+  </div>
+  <div class="section-head"><h3>Recent transactions</h3><a class="muted" onclick="showPage('history')">View all</a></div>
+  <div class="card" id="recent"></div>
+  <div class="notice">Demo only: balance, deposits, withdrawals and rewards are simulated in this browser. No real money is accepted or transferred.</div>
+ </main>
+ <main id="wallet" class="page">
+  <div class="section-head"><h3>My Wallet</h3><span class="pill">DEMO</span></div>
+  <div class="card"><small class="muted">Available balance</small><div class="amount" style="color:var(--navy)" id="walletBalance">₹ 5,000.00</div><div class="row"><button onclick="openMoney('deposit')">＋ Add demo money</button><button class="btn-light" onclick="openMoney('withdraw')">Withdraw</button></div></div>
+  <div class="notice">This wallet is a visual prototype only. It is not connected to a bank, UPI, crypto wallet or payment gateway.</div>
+  <div class="section-head"><h3>Wallet activity</h3></div><div class="card" id="walletHistory"></div>
+ </main>
+ <main id="tasks" class="page">
+  <div class="section-head"><h3>Daily Tasks</h3><span class="pill">Sample tasks</span></div>
+  <div class="card task"><div><h4>Visit the CUBE dashboard</h4><p>Demo task · one-time reward ₹10</p></div><button onclick="completeTask('visit')">Claim</button></div>
+  <div class="card task"><div><h4>Explore your wallet</h4><p>Demo task · one-time reward ₹15</p></div><button onclick="completeTask('wallet')">Claim</button></div>
+  <div class="card task task"><div><h4>Review transaction history</h4><p>Demo task · one-time reward ₹5</p></div><button onclick="completeTask('history')">Claim</button></div>
+  <div class="notice">Task rewards are pretend demo credits, not income or a promise of earnings.</div>
+ </main>
+ <main id="team" class="page">
+  <div class="section-head"><h3>My Team</h3></div>
+  <div class="card"><small class="muted">Your demo referral code</small><div class="row" style="margin-top:10px"><b style="font-size:22px;letter-spacing:2px">CUBE2026</b><button class="btn-light" onclick="copyCode()">Copy</button></div><p class="muted">Invite feature preview. No referral payments are enabled.</p></div>
+  <div class="grid"><div class="stat"><small>Total members</small><b>0</b></div><div class="stat"><small>Team rewards</small><b>₹ 0</b></div></div>
+ </main>
+ <main id="history" class="page">
+  <div class="section-head"><h3>Transaction History</h3><span class="pill">Local demo</span></div><div class="card" id="allHistory"></div>
+ </main>
+ <main id="profile" class="page">
+  <div class="section-head"><h3>My Account</h3></div>
+  <div class="card"><div class="row"><b>Profile</b><span class="pill">Demo user</span></div>
+   <div class="field"><label>Your display name</label><input id="nameInput" value="Cube Member" maxlength="30"></div>
+   <button class="full" onclick="saveName()">Save name</button>
+  </div>
+  <div class="card"><b>Account settings</b><p class="muted">This prototype stores demo data only on this device/browser.</p><button class="btn-danger full" onclick="resetDemo()">Reset demo data</button></div>
+  <div class="notice">Do not enter real banking passwords, OTPs, UPI PINs or sensitive financial information in this demo.</div>
+ </main>
+</div>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button data-page="wallet" onclick="showPage('wallet')"><span>▣</span>Wallet</button>
+ <button data-page="tasks" onclick="showPage('tasks')"><span>✓</span>Tasks</button>
+ <button data-page="history" onclick="showPage('history')"><span>▤</span>History</button>
+ <button data-page="profile" onclick="showPage('profile')"><span>●</span>My</button>
+</nav>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal"><button class="close" onclick="closeModal()">✕</button><h3 id="modalTitle">Add demo money</h3>
+  <p class="muted" id="modalDescription">This changes only the sample balance.</p>
+  <div class="field"><label>Amount (₹)</label><input id="moneyAmount" type="number" min="1" max="100000" placeholder="Enter amount"></div>
+  <button class="full" id="confirmMoney" onclick="submitMoney()">Confirm demo transaction</button>
+ </div>
+</div>
+<script>
+const KEY='cube_demo_v1';
+let state;
+function initial(){return {balance:5000,deposits:5000,withdrawals:0,rewards:0,completed:[],transactions:[{type:'Demo opening balance',amount:5000,kind:'in',date:new Date().toLocaleString()}],name:'Cube Member'}}
+function load(){try{state=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){state=initial()}render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function money(n){return '₹ '+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);render()}
+function render(){
+ document.getElementById('balance').textContent=money(state.balance);document.getElementById('walletBalance').textContent=money(state.balance);
+ document.getElementById('deposits').textContent=money(state.deposits);document.getElementById('withdrawals').textContent=money(state.withdrawals);document.getElementById('rewards').textContent=money(state.rewards);
+ document.getElementById('completed').textContent=state.completed.length;document.getElementById('userName').textContent=state.name;
+ document.getElementById('nameInput').value=state.name;
+ const tx=state.transactions.slice().reverse();const markup=tx.length?tx.map(t=>`<div class="transaction row"><div class="txleft"><div class="txicon">${t.kind==='in'?'↓':'↑'}</div><div><b>${t.type}</b><div class="muted">${t.date}</div></div></div><div class="${t.kind==='in'?'positive':'negative'}">${t.kind==='in'?'+':'−'}${money(t.amount)}</div></div>`).join(''):'<div class="empty">No transactions yet</div>';
+ document.getElementById('recent').innerHTML=markup;document.getElementById('walletHistory').innerHTML=markup;document.getElementById('allHistory').innerHTML=markup;
+}
+let mode='deposit';
+function openMoney(m){mode=m;document.getElementById('modalTitle').textContent=m==='deposit'?'Add demo money':'Withdraw demo money';document.getElementById('modalDescription').textContent=m==='deposit'?'Adds sample credits to this browser only.':'Removes sample credits from this browser only.';document.getElementById('moneyAmount').value='';document.getElementById('modalBg').classList.add('show')}
+function closeModal(){document.getElementById('modalBg').classList.remove('show')}
+function submitMoney(){const amount=Number(document.getElementById('moneyAmount').value);if(!Number.isFinite(amount)||amount<=0||amount>100000){alert('Enter an amount between ₹1 and ₹1,00,000.');return}if(mode==='withdraw'&&amount>state.balance){alert('Insufficient demo balance.');return}if(mode==='deposit'){state.balance+=amount;state.deposits+=amount}else{state.balance-=amount;state.withdrawals+=amount}state.transactions.push({type:mode==='deposit'?'Demo deposit':'Demo withdrawal',amount,kind:mode==='deposit'?'in':'out',date:new Date().toLocaleString()});closeModal();save();alert('Demo transaction added. No real money moved.')}
+function completeTask(id){if(state.completed.includes(id)){alert('Already claimed.');return}const rewards={visit:10,wallet:15,history:5};state.completed.push(id);state.balance+=rewards[id];state.rewards+=rewards[id];state.transactions.push({type:'Demo task reward',amount:rewards[id],kind:'in',date:new Date().toLocaleString()});save();alert('Demo reward credited: '+money(rewards[id]))}
+function saveName(){const v=document.getElementById('nameInput').value.trim();if(!v){alert('Please enter a name.');return}state.name=v;save();alert('Name saved on this device.')}
+function copyCode(){if(navigator.clipboard){navigator.clipboard.writeText('CUBE2026').then(()=>alert('Code copied!')).catch(()=>alert('Your code is CUBE2026'))}else alert('Your code is CUBE2026')}
+function resetDemo(){if(confirm('Reset all demo balance and transactions?')){state=initial();save();showPage('home')}}
+load();
+</script>
 </body>
 </html>
