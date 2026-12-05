@@ -1,0 +1,156 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #252c40;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tag {
+  color: #a78bfa;
+  border: 1px solid #7050c9;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+main {
+  width: 90%;
+  max-width: 750px;
+  margin: 65px auto;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.small {
+  color: #a78bfa;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 18px 0;
+}
+
+h1 span {
+  color: #a78bfa;
+}
+
+.hero > p:last-child {
+  color: #aab1c5;
+  line-height: 1.6;
+}
+
+.generator {
+  background: #151b2b;
+  border: 1px solid #303951;
+  border-radius: 18px;
+  padding: 25px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 10px;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  background: #0c1221;
+  color: white;
+  border: 1px solid #3a4560;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #7048db, #a04ee9);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#status {
+  color: #c4b5fd;
+  text-align: center;
+  margin-top: 18px;
+}
+
+#result {
+  margin-top: 25px;
+}
+
+video {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: black;
+}
+
+#download {
+  display: block;
+  color: #c4b5fd;
+  margin-top: 15px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #7c8499;
+  padding: 25px;
+}
+
+@media(max-width: 500px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 40px auto;
+  }
+}
