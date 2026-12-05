@@ -87,7 +87,7 @@
         <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true" onclick="showForm('login')">Login</button>
         <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false" onclick="showForm('register')">Register</button>
       </div>
-      <form id="accountForm" onsubmit="demoSubmit(event)">
+      <form id="accountForm" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
         <div id="nameField" hidden>
           <label for="fullName">पूरा नाम</label>
           <input id="fullName" name="fullName" autocomplete="name" placeholder="अपना नाम लिखें">
